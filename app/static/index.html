@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Suite</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Cpath d='M9 7h9l5 5v13H9z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand"><span class="logo">PDF</span> Suite</a>
+    <nav class="cats" id="catnav"></nav>
+    <button class="theme" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+  </header>
+
+  <main id="view"></main>
+
+  <footer class="foot">
+    Los archivos se procesan en este servidor y se eliminan automáticamente al terminar.
+  </footer>
+
+  <!-- Modal de firma -->
+  <div class="modal" id="sigModal" hidden>
+    <div class="modal-card">
+      <h3>Crear firma</h3>
+      <div class="tabs" id="sigTabs">
+        <button data-t="draw" class="on">Dibujar</button>
+        <button data-t="type">Escribir</button>
+        <button data-t="upload">Subir imagen</button>
+      </div>
+      <div data-p="draw">
+        <canvas id="sigPad" width="600" height="220"></canvas>
+        <div class="row">
+          <label>Color <input type="color" id="sigColor" value="#1a237e"></label>
+          <button class="btn ghost" id="sigClear">Borrar</button>
+        </div>
+      </div>
+      <div data-p="type" hidden>
+        <input type="text" id="sigText" placeholder="Escribe tu nombre" maxlength="60">
+        <div class="fonts" id="sigFonts"></div>
+      </div>
+      <div data-p="upload" hidden>
+        <input type="file" id="sigFile" accept="image/*">
+        <p class="hint">PNG con fondo transparente recomendado.</p>
+      </div>
+      <div class="row end">
+        <button class="btn ghost" id="sigCancel">Cancelar</button>
+        <button class="btn" id="sigOk">Usar firma</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
