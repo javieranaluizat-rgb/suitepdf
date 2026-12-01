@@ -103,6 +103,10 @@ docker compose start pdf-nginx
 ```
 Para quitarlo: `rm nginx/auth/basic.conf && docker compose restart pdf-nginx`.
 
+## Marca institucional
+
+Logos en `branding/` (ver `branding/LEEME.md`) y textos/color con `BRAND_*` en `.env`.
+
 ## Configuración (`.env`)
 
 | Variable | Defecto | Descripción |

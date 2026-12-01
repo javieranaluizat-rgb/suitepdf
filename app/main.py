@@ -48,6 +48,13 @@ ALLOW_PRIVATE_URLS = os.environ.get("ALLOW_PRIVATE_URLS", "false").lower() == "t
 CHROMIUM_BIN = os.environ.get("CHROMIUM_BIN", "chromium")
 HTML_IGNORE_CERT_ERRORS = os.environ.get("HTML_IGNORE_CERT_ERRORS", "false").lower() == "true"
 STATIC_DIR = Path(__file__).parent / "static"
+BRANDING_DIR = Path(os.environ.get("BRANDING_DIR", "/app/branding"))
+BRAND = {
+    "name": os.environ.get("BRAND_NAME", "PDF Suite"),
+    "subtitle": os.environ.get("BRAND_SUBTITLE", ""),
+    "color": os.environ.get("BRAND_COLOR", ""),
+    "footer": os.environ.get("BRAND_FOOTER", ""),
+}
 
 app = FastAPI(title="PDF Suite", docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -259,7 +266,16 @@ def health():
 
 @app.get("/api/config")
 def config():
-    return {"max_upload_mb": MAX_UPLOAD_MB, "ocr_langs": OCR_LANGS_DEFAULT}
+    def find(base):
+        for ext in ("svg", "png", "webp", "jpg"):
+            f = BRANDING_DIR / f"{base}.{ext}"
+            if f.is_file():
+                return f"branding/{f.name}?v={int(f.stat().st_mtime)}"
+        return None
+    color = BRAND["color"] if re.fullmatch(r"#[0-9a-fA-F]{6}", BRAND["color"] or "") else None
+    return {"max_upload_mb": MAX_UPLOAD_MB, "ocr_langs": OCR_LANGS_DEFAULT,
+            "brand": {**BRAND, "color": color, "logo": find("logo"),
+                      "logo_dark": find("logo-dark"), "favicon": find("favicon")}}
 
 
 @app.post("/api/preview")
@@ -1188,4 +1204,5 @@ async def too_large(_: Request, __):
     return JSONResponse({"detail": f"Archivo demasiado grande (máx. {MAX_UPLOAD_MB} MB)."}, 413)
 
 
+app.mount("/branding", StaticFiles(directory=BRANDING_DIR, check_dir=False), name="branding")
 app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")

@@ -223,7 +223,32 @@ $("#themeBtn").onclick = () => {
 };
 
 let CONFIG = { max_upload_mb: 200 };
-fetch("api/config").then(r => r.json()).then(c => CONFIG = c).catch(() => {});
+fetch("api/config").then(r => r.json()).then(c => { CONFIG = c; applyBrand(c.brand); }).catch(() => {});
+
+function applyBrand(b) {
+  if (!b) return;
+  const root = document.documentElement.style;
+  if (b.color) {
+    root.setProperty("--brand", b.color);
+    root.setProperty("--brand-2", `color-mix(in srgb, ${b.color} 82%, black)`);
+  }
+  const brand = $(".brand");
+  if (b.logo) {
+    brand.innerHTML = "";
+    brand.append(h("img", { class: "brand-logo light", src: b.logo, alt: b.name }));
+    if (b.logo_dark) brand.append(h("img", { class: "brand-logo dark", src: b.logo_dark, alt: b.name }));
+    else brand.classList.add("logo-on-plate");
+    brand.append(h("span", { class: "brand-sep" }), h("span", { class: "brand-app" }, "PDF Suite"));
+  } else if (b.name && b.name !== "PDF Suite") {
+    brand.append(h("span", { class: "brand-app" }, " · " + b.name));
+  }
+  if (b.name && b.name !== "PDF Suite") document.title = "PDF Suite · " + b.name;
+  if (b.favicon) $("link[rel=icon]").href = b.favicon;
+  if (b.footer) $(".foot").textContent = b.footer;
+  BRAND = b;
+  if (!S) route();
+}
+let BRAND = null;
 
 // ------------------------------------------------------------------ estado / router
 let S = null;          // estado de la herramienta actual
@@ -249,7 +274,7 @@ function renderHome(cat) {
   const search = h("input", { class: "search", type: "search", placeholder: "Buscar herramienta…", "aria-label": "Buscar herramienta" });
   view.append(h("div", { class: "hero" },
     h("h1", {}, "Todas las herramientas PDF en un solo lugar"),
-    h("p", {}, "Une, divide, comprime, convierte, edita, firma y protege tus PDF. Todo se procesa en tu propio servidor."),
+    h("p", {}, BRAND?.subtitle || "Une, divide, comprime, convierte, edita, firma y protege tus PDF. Todo se procesa en tu propio servidor."),
     search));
   const wrap = h("div");
   view.append(wrap);

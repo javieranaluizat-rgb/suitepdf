@@ -14,10 +14,16 @@ services:
       HTML_IGNORE_CERT_ERRORS: ${HTML_IGNORE_CERT_ERRORS:-false}
       CMD_TIMEOUT: ${CMD_TIMEOUT:-600}
       HOME: /tmp
+      BRAND_NAME: ${BRAND_NAME:-PDF Suite}
+      BRAND_SUBTITLE: ${BRAND_SUBTITLE:-}
+      BRAND_COLOR: ${BRAND_COLOR:-}
+      BRAND_FOOTER: ${BRAND_FOOTER:-}
       XDG_CACHE_HOME: /tmp/.cache
       XDG_CONFIG_HOME: /tmp/.config
     tmpfs:
       - /tmp:size=${TMP_SIZE:-4g},mode=1777
+    volumes:
+      - ./branding:/app/branding:ro,Z
     shm_size: "512m"
     read_only: true
     security_opt:

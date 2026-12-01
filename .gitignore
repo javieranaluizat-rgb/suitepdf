@@ -2,3 +2,5 @@
 certs/*.pem
 nginx/auth/*.conf
 nginx/auth/.htpasswd
+branding/*
+!branding/LEEME.md
